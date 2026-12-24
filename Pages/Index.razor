@@ -1,0 +1,169 @@
+﻿@page "/v"
+
+<link href="css/stylesheet.css" rel="stylesheet" />
+
+<div class="purple" style="width:@(width+"%")">&nbsp</div>
+<br />
+
+<div style="left:@(left+"%")">&nbsp;</div>
+<br>
+
+<div style="background-color:@(rndColor)">&nbsp;</div>
+<br>
+
+<div class="fire">
+    <span style="background-color:@(fireColor);display:@(fireDisplay)">&nbsp;</span>
+</div>
+
+
+
+
+<div class="skyBlue" style="top:@(fromTop+"px");height:@(heightB+"px")">&nbsp;</div>
+
+
+@code{
+    int width=10;
+    int height=10;
+
+    int left = 0;
+    int count = 10;
+
+    int heightB = 10;
+    int fromTop = 500;
+
+    string cssColor = "blue";
+    string rndColor = "";
+
+    string fireColor = "";
+    string fireDisplay = "none";
+
+    protected override void OnInitialized()
+    {
+        Task.Run(() => WidthGrow());
+        Task.Run(() => HeightGrow());
+
+        Task.Run(() => HeightBGrow());
+
+        Task.Run(() => MoveLeft());
+
+        Task.Run(() => ChangeColor());
+        Task.Run(() => SetRndColor());
+
+        Task.Run(() => SetFireDisplay());
+        Task.Run(() => SetFireColor());
+
+    }
+    /// <summary>
+    ///
+    /// </summary>
+    //size
+    public async void WidthGrow()
+    {
+        Thread.Sleep(500);
+        width += 10;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (width >= 100) width = 10;
+        WidthGrow();
+    }
+    public async void HeightGrow()
+    {
+        Thread.Sleep(250);
+        height += 50;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (height >= 500)
+            height = 10;
+        HeightGrow();
+    }
+    public async void HeightBGrow()
+    {
+        Thread.Sleep(50);
+        heightB += 1;
+        fromTop -= 1;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (heightB >= 500)
+        {
+            HeightxGrow();
+        }
+        HeightBGrow();
+    }
+    public async void HeightxGrow()//lower back
+    {
+        Thread.Sleep(50);
+        heightB -= 1;
+        fromTop += 1;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (heightB <= 10)
+        {
+            HeightBGrow();
+        }
+        HeightxGrow();
+    }
+    /// <summary>
+    ///
+    /// </summary>
+    public async void MoveLeft()
+    {
+        Thread.Sleep(100);
+        left += 4;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (left >= 100)//left-=3...until 10..
+            left = 0;
+        MoveLeft();
+    }
+
+    //color
+    public async void ChangeColor()
+    {
+        Thread.Sleep(500);
+        if (cssColor == "blue")
+            cssColor = "green";
+        else
+            cssColor = "blue";
+        ChangeColor();     
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+
+    }
+    public string GetRndColor()
+    {
+        string letters = "0123456789ABCDEF";
+        string color = "#";
+        Random rnd = new Random();
+        for (int i = 0; i < 6; i++)
+        {
+            color += letters[rnd.Next(0, letters.Length)];
+        }
+        return color;
+    }
+    public async void SetRndColor()
+    {
+        Thread.Sleep(500);
+        rndColor = GetRndColor();
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        SetRndColor();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    public async void SetFireColor()
+    {
+        Thread.Sleep(500);
+        string[] fireColors = { "blue","red","green" };
+        Random rnd = new Random();
+        fireColor = fireColors[rnd.Next(fireColors.Length)];
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        SetFireColor();
+    }
+    public async void SetFireDisplay()
+    {
+        Random rnd = new Random(); 
+        Thread.Sleep(rnd.Next(0,4)*250);
+        if (fireDisplay == "none")
+            fireDisplay = "block";
+        else
+            fireDisplay = "none";
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        SetFireDisplay();
+    }
+}

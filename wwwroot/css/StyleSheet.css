@@ -1,0 +1,28 @@
+﻿.purple{
+    height:10px;
+    background-color:aqua;
+}
+
+div{
+    position:relative;
+    width:10%;
+    background-color:darkgoldenrod;
+}
+
+.skyBlue{
+    background-color:dodgerblue;
+
+}
+.fire{
+    width:10%;
+    height:50px;
+}
+.fire span{
+    position:absolute;
+    background-color:red;
+    width:50%;
+    height:50%;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+}

@@ -1,0 +1,149 @@
+﻿@page "/"
+<link href="css/Hanocia.css" rel="stylesheet" />
+    <!-- זיקוקים במצב flex , שמבצבצים כל כמה שניות בצד שונה של האתר -->
+<img class="zikokin" style="display:@(zikokinDisplay1);right:0px;top:@(zikokintop+"%")" src="images/zikokin.png" />
+<img class="zikokin" style="display:@(zikokinDisplay2);left:0px;top:@(zikokintop+"%")" src="images/zikokin.png" />
+<img class="subscribepic" style="width:@(width_pic_grow+"px");" src="images/subscribe.png" />
+<div class="menorah">
+    <!-- המסגרת של כל נרות החנוכיה -->
+    <div class="candle-holder">
+        @for (int i = 0; i < 4; i++)
+        {
+            <div class="candle" style="height:@(heightB+"px")">
+                <!-- גוף הנר  -->
+                <div class="flame" style="background-color:@(fireColor)"></div>
+                <div class="connector" style="background-color:@(connectorColor)"></div>
+            </div>
+        }
+
+        <div class="main-candle">
+            <!-- גוף הנר הראשי -->
+            <div class="main-flame"></div>
+        </div>
+        
+        @for(int i = 0; i < 4; i++)
+        {
+            <div class="candle" style="height:@(heightB+"px")">
+                <!-- גוף הנר  -->
+                <div class="flame" style="background-color:@(fireColor)"></div>
+                <div class="connector" style="background-color:@(connectorColor)"></div>
+            </div>
+        }
+    </div>
+    <!-- המשטח שעליו יושבת החנוכיה -->
+    <div class="surface" style="width:@(width1+"px")"></div>
+    <div class="surface" style="width:@(width2+"px")"></div>
+    <div class="surface" style="width:@(width3+"px")"></div>
+    <div class="surface" style="width:@(width4+"px")"></div>
+    <div class="surface" style="width:@(width5+"px")"></div>
+
+</div>
+@code {
+    int width1 = 0;
+    int width2 = 0;
+    int width3 = 0;
+    int width4 = 0;
+    int width5 = 0;
+
+    int width_pic_grow = 50;
+    int heightB = 20;
+
+    string fireColor = "";
+    string connectorColor = "";
+
+    string zikokinDisplay1 = "block";//אחד מופיע ואחד נעלם,והפןך
+    string zikokinDisplay2 = "block";
+
+    int zikokintop=0;
+    protected override void OnInitialized()
+    {
+        Task.Run(() => WidthGrow());
+        Task.Run(() => SetColor());
+        Task.Run(() => HeightBGrow()); 
+        Task.Run(() => SetzikokinDisplay());   
+    }
+    //size
+    public async void WidthGrow()
+    {
+        int sizeoffirstwidth = 20;
+        width_pic_grow += 10;
+        if (width_pic_grow >= 650)
+            width_pic_grow = 650;
+        Thread.Sleep(70);
+        if (width1 >= 500)
+        {
+            if (width2 >= 400)
+            {
+                if (width3 >= 300)
+                {
+                    if (width4 >= 200)
+                    {
+                        if (width5 >= 700)
+                        {//no start over
+
+                            width5 = 700;
+                        }
+                        else width5 += sizeoffirstwidth;
+                    }
+                    else width4 += sizeoffirstwidth;
+                }
+                else width3 += sizeoffirstwidth;
+            }
+            else width2 += sizeoffirstwidth;
+        }
+        else width1 += sizeoffirstwidth;
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+
+        WidthGrow();
+    }
+
+    public async void HeightBGrow()//the candle
+    {
+        int i = 5;
+        heightB += i;
+        Thread.Sleep(500);
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        if (width5 >= 700)//stays in 80, when it complete..
+        {
+            i = 0;
+            heightB = 80;
+        }
+        else if (heightB >= 80)
+        {        
+
+            Thread.Sleep(1000);
+            heightB = 40;
+        }       
+        HeightBGrow();
+    }
+
+    //color
+    public async void SetColor()
+    {
+        Thread.Sleep(500);
+        string[] connectorColors = { "black", "brown", "purple" };
+        string[] fireColors = { "orange", "red", "purple" };
+        Random rnd = new Random();
+        fireColor = fireColors[rnd.Next(fireColors.Length)];
+        connectorColor = connectorColors[rnd.Next(connectorColors.Length)];
+
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        SetColor();
+    }
+
+    //display
+    public async void SetzikokinDisplay()
+    {
+        Thread.Sleep(1000);
+        
+        
+            if (zikokintop == 0)
+                zikokintop = 70;
+            else
+                zikokintop = 0;
+        
+
+        await InvokeAsync(StateHasChanged);//טוען מחדש את החלק של הhtml
+        SetzikokinDisplay();
+    }
+}

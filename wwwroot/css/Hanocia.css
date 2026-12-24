@@ -1,0 +1,102 @@
+﻿body {
+    /* גוף המסמל את כל הדף */
+    
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.menorah {
+    /* המקום שבו נרכבת החנוכיה */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.candle-holder {
+    /* התצוגה של נרות החנוכיה */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 500px;
+    margin-bottom: 20px;
+}
+
+.candle {
+    /* הגוף של נר רגיל */
+    width: 30px;
+    height: 70px;
+    background-color: #ffd700;
+    margin: 5px;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+}
+
+.flame {
+    /* הלהבה של נר רגיל */
+    width: 15px;
+    height: 30px;
+    background-color: #ff4500;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.main-candle {
+    /* הגוף של נר הראשי */
+    width: 40px;
+    height: 100px;
+    background-color: #ffd700;
+    margin: 5px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.main-flame {
+    /* הלהבה של נר הראשי */
+    width: 20px;
+    height: 30px;
+    background-color: #ff4500;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.surface {
+    /* הצגת משטח עליו יושבת החנוכיה */
+    background-color: #a0522d;
+    width: 300px;
+    height: 20px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.connector {
+    /* חיבור הנרות למשטח */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #a0522d;
+    width: 30px;
+    height: 20px;
+    border-radius: 5px;
+}
+
+.zikokin{position:fixed;
+}
+.subscribepic {
+    position: fixed;
+    bottom:0px;
+    left:30%;
+}
